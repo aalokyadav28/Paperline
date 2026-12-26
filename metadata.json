@@ -1,0 +1,6 @@
+{
+  "name": "Paperline",
+  "description": "A clean, minimal note-taking and whiteboard web app with pen, sketch, highlighter, text, shapes, eraser, A4 portrait and landscape layouts, multi-page notebooks, and PDF export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

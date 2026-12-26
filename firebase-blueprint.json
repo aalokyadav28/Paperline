@@ -1,0 +1,164 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private owner profile document storing display details and preferences for a signed-in user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "defaultLayout": {
+          "type": "string",
+          "enum": ["portrait", "landscape"]
+        },
+        "defaultPaperStyle": {
+          "type": "string",
+          "enum": ["blank", "ruled", "grid", "dot"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "defaultLayout", "defaultPaperStyle", "createdAt", "updatedAt"]
+    },
+    "Note": {
+      "title": "Note",
+      "description": "Top-level metadata record for a user's notebook/canvas document.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "layout": {
+          "type": "string",
+          "enum": ["portrait", "landscape"]
+        },
+        "paperStyle": {
+          "type": "string",
+          "enum": ["blank", "ruled", "grid", "dot"]
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "pageCount": {
+          "type": "number"
+        },
+        "previewText": {
+          "type": "string",
+          "maxLength": 320
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "title", "layout", "paperStyle", "pinned", "pageCount", "previewText", "createdAt", "updatedAt"]
+    },
+    "NotePage": {
+      "title": "Note Page",
+      "description": "Individual A4 portrait or landscape page containing vector ink strokes, shapes, and text blocks.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "noteId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "order": {
+          "type": "number"
+        },
+        "layout": {
+          "type": "string",
+          "enum": ["portrait", "landscape"]
+        },
+        "paperStyle": {
+          "type": "string",
+          "enum": ["blank", "ruled", "grid", "dot"]
+        },
+        "sheetColor": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "bodyText": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "strokes": {
+          "type": "array"
+        },
+        "shapes": {
+          "type": "array"
+        },
+        "textBlocks": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "noteId", "order", "layout", "paperStyle", "bodyText", "strokes", "shapes", "textBlocks", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private owner profile document (PII isolated to owner only)."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/Note" },
+      "description": "User-owned note metadata documents supporting pinned filtering and listing."
+    },
+    "/users/{userId}/notes/{noteId}/pages/{pageId}": {
+      "schema": { "$ref": "#/entities/NotePage" },
+      "description": "Individual A4 pages belonging to a user's note."
+    }
+  }
+}
